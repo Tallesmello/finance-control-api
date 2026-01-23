@@ -2,6 +2,7 @@ package br.com.talles.finance_control_api.controller;
 
 import br.com.talles.finance_control_api.model.Despesa;
 import br.com.talles.finance_control_api.service.DespesaService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class DespesaController {
     }
 
     @PostMapping
-    public Despesa criar(@RequestBody Despesa despesa) {
+    public Despesa criar(@Valid @RequestBody Despesa despesa) {
         return service.salvar(despesa);
     }
 }

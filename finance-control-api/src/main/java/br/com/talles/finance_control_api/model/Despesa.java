@@ -3,6 +3,7 @@ package br.com.talles.finance_control_api.model;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "despesas")
@@ -12,10 +13,14 @@ public class Despesa {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Descrição é obrigatória")
     private String descricao;
 
+    @NotNull(message = "Valor é obrigatório")
+    @Positive(message = "Valor deve ser maior que zero")
     private BigDecimal valor;
 
+    @NotNull(message = "Data é obrigatória")
     private LocalDate data;
 
     public Despesa() {
