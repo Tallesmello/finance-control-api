@@ -1,5 +1,7 @@
 package br.com.talles.finance_control_api.controller;
 
+import br.com.talles.finance_control_api.dto.DespesaRequestDTO;
+import br.com.talles.finance_control_api.dto.DespesaResponseDTO;
 import br.com.talles.finance_control_api.model.Despesa;
 import br.com.talles.finance_control_api.service.DespesaService;
 import jakarta.validation.Valid;
@@ -17,13 +19,13 @@ public class DespesaController {
         this.service = service;
     }
 
-    @GetMapping
-    public List<Despesa> listar() {
-        return service.listarTodas();
+    @PostMapping
+    public DespesaResponseDTO criar(@Valid @RequestBody DespesaRequestDTO dto) {
+        return service.salvar(dto);
     }
 
-    @PostMapping
-    public Despesa criar(@Valid @RequestBody Despesa despesa) {
-        return service.salvar(despesa);
+    @GetMapping
+    public List<DespesaResponseDTO> listar() {
+        return service.listarTodas();
     }
 }

@@ -13,14 +13,10 @@ public class Despesa {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Descrição é obrigatória")
     private String descricao;
-
-    @NotNull(message = "Valor é obrigatório")
-    @Positive(message = "Valor deve ser maior que zero")
+    
     private BigDecimal valor;
 
-    @NotNull(message = "Data é obrigatória")
     private LocalDate data;
 
     public Despesa() {
