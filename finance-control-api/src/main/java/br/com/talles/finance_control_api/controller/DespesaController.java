@@ -2,10 +2,12 @@ package br.com.talles.finance_control_api.controller;
 
 import br.com.talles.finance_control_api.dto.DespesaRequestDTO;
 import br.com.talles.finance_control_api.dto.DespesaResponseDTO;
-import br.com.talles.finance_control_api.model.Despesa;
 import br.com.talles.finance_control_api.service.DespesaService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 import java.util.List;
 
@@ -25,7 +27,9 @@ public class DespesaController {
     }
 
     @GetMapping
-    public List<DespesaResponseDTO> listar() {
-        return service.listarTodas();
+    public Page<DespesaResponseDTO> listar(
+            @PageableDefault(size = 5, sort = "data") Pageable pageable
+    ) {
+        return service.listarTodas(pageable);
     }
 }

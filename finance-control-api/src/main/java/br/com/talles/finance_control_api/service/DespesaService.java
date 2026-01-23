@@ -5,8 +5,8 @@ import br.com.talles.finance_control_api.dto.DespesaResponseDTO;
 import br.com.talles.finance_control_api.model.Despesa;
 import br.com.talles.finance_control_api.repository.DespesaRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 public class DespesaService {
@@ -17,16 +17,15 @@ public class DespesaService {
         this.repository = repository;
     }
 
-    public List<DespesaResponseDTO> listarTodas() {
-        return repository.findAll()
-                .stream()
+    public Page<DespesaResponseDTO> listarTodas(Pageable pageable) {
+
+        return repository.findAll(pageable)
                 .map(d -> new DespesaResponseDTO(
                         d.getId(),
                         d.getDescricao(),
                         d.getValor(),
                         d.getData()
-                ))
-                .toList();
+                ));
     }
 
     public DespesaResponseDTO salvar(DespesaRequestDTO dto) {
